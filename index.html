@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mahendra weds Usha</title>
+<title>Mahendra Parmar Wedding Invitation</title>
 <meta name="description" content="You are invited to the wedding of Mahendra and Usha on Tuesday, 26 January 2027 at Gangda, Una, Gir Somnath, Gujarat.">
-<meta property="og:title" content="Mahendra weds Usha · 26 January 2027">
-<meta property="og:description" content="Open the palace doors to your wedding invitation.">
+<meta property="og:title" content="Mahendra Parmar Wedding Invitation">
+<meta property="og:description" content="Mahendra weds Usha · Tuesday, 26 January 2027. Tap to open the palace doors to your invitation.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://mahendra-weds-usha.onrender.com/gate.jpg">
+<meta property="og:image" content="https://mahendra-parmar-wedding-invitation.onrender.com/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mahendra and Usha in their varmalas, beside a palace heart reading Mahendra weds Usha, 26 January 2027">
+<meta property="og:site_name" content="Mahendra Parmar Wedding Invitation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mahendra Parmar Wedding Invitation">
+<meta name="twitter:image" content="https://mahendra-parmar-wedding-invitation.onrender.com/preview.jpg">
+<meta property="og:url" content="https://mahendra-parmar-wedding-invitation.onrender.com/">
 <meta name="theme-color" content="#4a0b17">
 <link rel="preload" as="image" href="gate.jpg"><link rel="preload" as="image" href="intro_bg.jpg"><link rel="preload" as="image" href="scratch_heart.webp"><link rel="preload" as="image" href="bless1.jpg"><link rel="preload" as="image" href="couple_new.jpg"><link rel="preload" as="image" href="parents.jpg"><link rel="preload" as="image" href="family.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rozha+One&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
@@ -44,22 +52,22 @@ button{cursor:pointer}
 @keyframes pulse{50%{transform:scale(1.15)}}
 </style>
 <div id="bgl" aria-hidden="true"></div>
-<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="music.mp3" preload="auto"></audio>
 <button id="music" aria-label="Play music" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path id="mx" d="M2 2l20 20"/></svg></button>
 
 <!-- ============ PALACE GATE: tap to open (starts the music) ============ -->
 <style>
 #gate{position:fixed;top:0;bottom:0;left:50%;width:var(--col);translate:-50% 0;z-index:80;perspective:1400px;overflow:hidden;background:#1c0307}
-#gate.open{pointer-events:none;background:transparent;transition:background .6s}
-.door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 2.6s cubic-bezier(.6,.05,.25,1),filter 2.6s;backface-visibility:hidden;box-shadow:0 0 40px rgba(0,0,0,.6)}
+#gate.open{pointer-events:none;background:transparent;transition:background 1.2s .8s}
+.door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 5s cubic-bezier(.45,.05,.25,1),filter 5s;backface-visibility:hidden;box-shadow:0 0 40px rgba(0,0,0,.6)}
 .door i{position:absolute;top:0;bottom:0;width:200%;background:url(gate.jpg) center/cover no-repeat}
 .dl{left:0;transform-origin:left center}.dl i{left:0}
 .dr{right:0;transform-origin:right center}.dr i{right:0}
 #gate.open .dl{transform:rotateY(-108deg);filter:brightness(.55)}
 #gate.open .dr{transform:rotateY(108deg);filter:brightness(.55)}
 #gate .glow{position:absolute;left:50%;top:0;bottom:0;width:4px;translate:-50% 0;background:linear-gradient(transparent,#fff4c8 30%,#ffe08a 70%,transparent);opacity:0;filter:blur(3px)}
-#gate.opening .glow{animation:seam 1s forwards}
-@keyframes seam{40%{opacity:1;width:30px}100%{opacity:0;width:120px}}
+#gate.opening .glow{animation:seam 1.8s forwards}
+@keyframes seam{40%{opacity:1;width:30px}100%{opacity:0;width:160px}}
 #gtop{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;text-align:center;color:var(--gold2);text-shadow:0 2px 12px #000,0 0 3px #000;pointer-events:none;transition:opacity .8s}
 #gtop p{font:400 22px/1 var(--disp)}
 #gtop small{display:block;font:italic 600 17px/1.3 var(--serif);margin-top:4px}
@@ -549,7 +557,7 @@ function setMusic(on) {
     const p = bgm.play();
     if (p && p.catch) p.catch(() => { playing = false; reflect(); });
     fadeTo(.85, 1200); playing = true;
-  } else { playing = false; fadeTo(0, 400, () => bgm.pause()); }
+  } else { playing = false; clearTimeout(gapT); fadeTo(0, 400, () => bgm.pause()); }
   reflect();
 }
 function reflect() {
@@ -558,6 +566,11 @@ function reflect() {
   $("music").setAttribute("aria-label", playing ? "Mute music" : "Play music");
   $("mx").style.display = playing ? "none" : "";
 }
+let gapT;
+bgm.addEventListener("ended", () => {
+  clearTimeout(gapT);
+  gapT = setTimeout(() => { bgm.currentTime = 5; if (playing && !document.hidden) { bgm.volume = 0; bgm.play().catch(() => {}); fadeTo(.85, 900); } }, 3500);
+});
 document.addEventListener("visibilitychange", () => { if (document.hidden && playing) bgm.pause(); else if (!document.hidden && playing) bgm.play().catch(() => {}); });
 let userMuted = false;
 $("music").addEventListener("click", () => { userMuted = playing; setMusic(!playing); });
@@ -601,7 +614,7 @@ function showBless(i) {
 }
 function runBless() {
   B.hidden = false; bimgs.slice(1).forEach(im => { im.loading = "eager"; });
-  const STEP = 4200, t0 = 900, last = bimgs.length - 1;
+  const STEP = 4200, t0 = 2600, last = bimgs.length - 1;
   bTimers.push(setTimeout(() => B.classList.add("show"), 600));
   bimgs.forEach((_, i) => bTimers.push(setTimeout(() => showBless(i), t0 + i * STEP)));
   bTimers.push(setTimeout(endBless, t0 + bimgs.length * STEP + 1200));  // parents stay a little longer
@@ -611,8 +624,8 @@ function openGate() {
   setMusic(true);
   runBless();
   const g = $("gate"); g.classList.add("opening");
-  setTimeout(() => g.classList.add("open"), 250);
-  setTimeout(() => g.remove(), 3200);
+  setTimeout(() => g.classList.add("open"), 450);
+  setTimeout(() => g.remove(), 5800);
 }
 $("seal").addEventListener("click", openGate);
 
