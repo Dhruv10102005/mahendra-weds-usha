@@ -19,9 +19,9 @@
 <meta property="og:url" content="https://mahendra-parmar-wedding-invitation.onrender.com/">
 <meta name="theme-color" content="#4a0b17">
 <link rel="preload" as="image" href="gate.jpg"><link rel="preload" as="image" href="intro_bg.jpg"><link rel="preload" as="image" href="scratch_heart.webp"><link rel="preload" as="image" href="bless1.jpg"><link rel="preload" as="image" href="couple_new.jpg"><link rel="preload" as="image" href="parents.jpg"><link rel="preload" as="image" href="family.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rozha+One&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rozha+One&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Rasa:ital,wght@0,500;0,700;1,500&family=Noto+Serif+Gujarati:wght@500;700&display=swap">
 <style>
-:root{color-scheme:light;--ruby:#5a0e1c;--ruby2:#7d1427;--wine:#3a0711;--gold:#d4a850;--gold2:#f1d891;--gold3:#a87c2a;--ivory:#fff8ea;--cream:#f6e8c8;--ink:#3a1a12;--soft:#7a5640;--saffron:#f08a1c;--col:min(100vw,520px);--script:"Great Vibes",cursive;--disp:"Rozha One",Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif}
+:root{color-scheme:light;--ruby:#5a0e1c;--ruby2:#7d1427;--wine:#3a0711;--gold:#d4a850;--gold2:#f1d891;--gold3:#a87c2a;--ivory:#fff8ea;--cream:#f6e8c8;--ink:#3a1a12;--soft:#7a5640;--saffron:#f08a1c;--col:min(100vw,520px);--script:"Great Vibes","Rasa",cursive;--disp:"Rozha One","Noto Serif Gujarati",Georgia,serif;--serif:"Cormorant Garamond","Noto Serif Gujarati",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:var(--wine)}
 body{margin:0;color:var(--ink);font:500 18px/1.55 var(--serif);overflow-x:clip;-webkit-tap-highlight-color:transparent;background:radial-gradient(circle at 50% 20%,#6a1424,#2a050c 75%)}
@@ -49,10 +49,18 @@ button{cursor:pointer}
 @keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
 #music{position:fixed;z-index:90;top:max(64px,calc(env(safe-area-inset-top) + 56px));right:calc(50% - var(--col)/2 + 22px);width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(58,7,17,.85);color:var(--gold2);display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #music.on svg{animation:pulse 1.4s ease-in-out infinite}
+#langsw{position:fixed;z-index:97;top:max(14px,env(safe-area-inset-top));left:calc(50% - var(--col)/2 + 14px);display:flex;padding:3px;border-radius:99px;background:rgba(58,7,17,.82);border:1px solid var(--gold);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#langsw button{min-height:36px;padding:6px 12px;border:0;border-radius:99px;background:none;color:var(--gold2);font:700 14px/1 var(--serif)}
+#langsw button[aria-pressed="true"]{background:linear-gradient(180deg,#f6e3a8,#d0a24a);color:#3a1a08}
+html[lang="gu"] .youare{font:700 7.6cqw/1.15 "Rasa",var(--serif);top:27.4%}
+html[lang="gu"] .sub{font-size:3cqw}
+html[lang="gu"] .om{font-size:3cqw}
+#langsw button[lang="gu"]{font-family:"Noto Serif Gujarati",var(--serif);font-weight:600}
 @keyframes pulse{50%{transform:scale(1.15)}}
 </style>
 <div id="bgl" aria-hidden="true"></div>
 <audio id="bgm" src="music.mp3" preload="auto"></audio>
+<div id="langsw" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="gu" aria-pressed="false" lang="gu">ગુજરાતી</button></div>
 <button id="music" aria-label="Play music" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path id="mx" d="M2 2l20 20"/></svg></button>
 
 <!-- ============ PALACE GATE: tap to open (starts the music) ============ -->
@@ -68,7 +76,7 @@ button{cursor:pointer}
 #gate .glow{position:absolute;left:50%;top:0;bottom:0;width:4px;translate:-50% 0;background:linear-gradient(transparent,#fff4c8 30%,#ffe08a 70%,transparent);opacity:0;filter:blur(3px)}
 #gate.opening .glow{animation:seam 1.8s forwards}
 @keyframes seam{40%{opacity:1;width:30px}100%{opacity:0;width:160px}}
-#gtop{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;text-align:center;color:var(--gold2);text-shadow:0 2px 12px #000,0 0 3px #000;pointer-events:none;transition:opacity .8s}
+#gtop{position:absolute;top:max(66px,calc(env(safe-area-inset-top) + 56px));left:0;right:0;text-align:center;color:var(--gold2);text-shadow:0 2px 12px #000,0 0 3px #000;pointer-events:none;transition:opacity .8s}
 #gtop p{font:400 22px/1 var(--disp)}
 #gtop small{display:block;font:italic 600 17px/1.3 var(--serif);margin-top:4px}
 #gate.open #gtop{opacity:0}
@@ -82,8 +90,8 @@ button{cursor:pointer}
 <div id="gate">
   <div class="door dl"><i></i></div><div class="door dr"><i></i></div>
   <span class="glow"></span>
-  <div id="gtop"><p>॥ शुभ विवाह ॥</p><small>A royal invitation awaits you</small></div>
-  <button id="seal" aria-label="Open the palace doors"><span class="wax"><span id="mono"></span></span><b><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Tap to open the doors</b></button>
+  <div id="gtop"><p>॥ शुभ विवाह ॥</p><small data-t="awaits">A royal invitation awaits you</small></div>
+  <button id="seal" aria-label="Open the palace doors"><span class="wax"><span id="mono"></span></span><b><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-t="tapDoors">Tap to open the doors</span></b></button>
 </div>
 
 <style>
@@ -122,13 +130,13 @@ button{cursor:pointer}
   <img class="bl" src="bless1.jpg" alt="Mataji seated on a camel among the clouds" decoding="async">
   <img class="bl" src="bless2.jpg" alt="Mataji seated on a black goat among the clouds" decoding="async">
   <img class="bl" src="bless3.jpg" alt="Revered elder seated in the clouds, raising his hand in blessing" decoding="async">
-  <div class="bl royal" data-cap="With the love and blessings of our parents" data-name="hosts"><div class="parch"><img src="parents.jpg" alt="The groom's parents, Mrs. Punji and Mr. Vijay Parmar" decoding="async"></div></div>
-  <div class="bl royal" data-cap="With love from our family"><div class="parch wide"><img src="family.jpg" alt="Uncle and auntie in festive attire" decoding="async"></div></div>
+  <div class="bl royal" data-cap="parentsCap" data-name="hosts"><div class="parch"><img src="parents.jpg" alt="The groom's parents, Mrs. Punji and Mr. Vijay Parmar" decoding="async"></div></div>
+  <div class="bl royal" data-cap="familyCap"><div class="parch wide"><img src="family.jpg" alt="Uncle and auntie in festive attire" decoding="async"></div></div>
   <div class="mist"></div><div class="mist m2"></div>
-  <p class="bcap">With the divine blessings</p>
+  <p class="bcap" data-t="divine">With the divine blessings</p>
   <p class="bname" id="bname"></p>
   <div class="bdots"><i></i><i></i><i></i><i></i><i></i></div>
-  <button id="bskip">Skip</button>
+  <button id="bskip" data-t="skip">Skip</button>
 </div>
 
 <style>
@@ -160,7 +168,7 @@ button{cursor:pointer}
   <p class="vtop">॥ शुभ विवाह ॥</p>
   <div class="vframe"><img src="couple_new.jpg" alt="Mahendra and Usha holding their varmalas, smiling at each other" decoding="async"></div>
   <div class="vmsgs" id="vmsgs"></div>
-  <button id="vskip">Skip</button>
+  <button id="vskip" data-t="skip">Skip</button>
 </div>
 
 <div id="app">
@@ -217,11 +225,11 @@ button{cursor:pointer}
       <div id="heartUnder" role="img" aria-label=""></div>
       <canvas id="scratch" aria-label="Gold heart. Scratch it with your finger to reveal the couple."></canvas>
     </div>
-    <p class="hint a" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg>Rub the gold with your finger</p>
-    <button id="skip" class="a">Tap here to reveal instead</button>
+    <p class="hint a" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg><span data-t="rub">Rub the gold with your finger</span></p>
+    <button id="skip" class="a" data-t="tapReveal">Tap here to reveal instead</button>
     <div id="after">
       <p class="date" data-k="longDate"></p>
-      <button class="btn gold shine" id="enter"><span class="gl"></span>Open invitation</button>
+      <button class="btn gold shine" id="enter"><span class="gl"></span><span data-t="openInv">Open invitation</span></button>
     </div>
   </div>
 </section>
@@ -307,7 +315,7 @@ section.pad{padding:58px 26px}
 .legend b{color:var(--ruby)}
 </style>
 <section class="pad">
-  <div class="hd rv"><h2>Save the date</h2><svg viewBox="0 0 150 22"><use href="#orn"/></svg></div>
+  <div class="hd rv"><h2 data-t="saveDate">Save the date</h2><svg viewBox="0 0 150 22"><use href="#orn"/></svg></div>
   <div class="cal paper rv" id="calCard">
     <div class="mono" id="mono2"></div>
     <h3 id="calTitle"></h3>
@@ -328,8 +336,8 @@ section.pad{padding:58px 26px}
 #cdDone{text-align:center;padding:18px}
 </style>
 <section class="pad">
-  <div class="hd rv"><h2>Counting down</h2><p data-k="longDate"></p></div>
-  <div id="cd" class="rv"><div class="paper"><b id="cdD">0</b><span>Days</span></div><div class="paper"><b id="cdH">0</b><span>Hours</span></div><div class="paper"><b id="cdM">0</b><span>Minutes</span></div><div class="paper"><b id="cdS">0</b><span>Seconds</span></div></div>
+  <div class="hd rv"><h2 data-t="countdown">Counting down</h2><p data-k="longDate"></p></div>
+  <div id="cd" class="rv"><div class="paper"><b id="cdD">0</b><span data-t="days">Days</span></div><div class="paper"><b id="cdH">0</b><span data-t="hours">Hours</span></div><div class="paper"><b id="cdM">0</b><span data-t="minutes">Minutes</span></div><div class="paper"><b id="cdS">0</b><span data-t="seconds">Seconds</span></div></div>
   <p id="cdDone" class="paper" hidden></p>
 </section>
 
@@ -359,7 +367,7 @@ section.pad{padding:58px 26px}
 .btn.solid{background:linear-gradient(180deg,#8e1a2f,#5a0e1c);color:var(--gold2);font-size:16px;min-height:46px;padding:10px 18px;box-shadow:inset 0 0 0 1px #d4a850}
 </style>
 <section class="pad" id="events">
-  <div class="hd rv"><h2>The celebrations</h2><p>Every ceremony, its time and where to find it</p></div>
+  <div class="hd rv"><h2 data-t="celebrations">The celebrations</h2><p data-t="celebSub">Every ceremony, its time and where to find it</p></div>
   <div id="tl"></div>
 </section>
 
@@ -377,12 +385,12 @@ section.pad{padding:58px 26px}
 .vcard .acts{justify-content:center}
 </style>
 <section class="pad" id="venue">
-  <div class="hd rv"><h2>The venue</h2><svg viewBox="0 0 150 22"><use href="#orn"/></svg></div>
+  <div class="hd rv"><h2 data-t="venue">The venue</h2><svg viewBox="0 0 150 22"><use href="#orn"/></svg></div>
   <div class="vcard paper rv">
     <div class="map" aria-hidden="true"><svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#f7ecd4"/><g fill="none" stroke="#ead7ae" stroke-width="10" stroke-linecap="round"><path d="M-10 220C80 200 140 240 220 200S330 120 410 140"/><path d="M90 -10C110 80 150 120 200 160S260 260 250 310"/></g><path d="M-10 220C80 200 140 240 220 200S330 120 410 140" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/><path d="M300 -10C320 60 380 80 410 70V-10Z" fill="#cfe0e8"/><g fill="#e3e8c8"><circle cx="60" cy="80" r="26"/><circle cx="330" cy="240" r="34"/><circle cx="90" cy="270" r="18"/></g><circle class="ring" cx="200" cy="160" r="14" fill="none" stroke="#7d1427" stroke-width="2"/><g class="pin"><path d="M200 160c-18-22-28-36-28-52a28 28 0 0 1 56 0c0 16-10 30-28 52Z" fill="#7d1427"/><circle cx="200" cy="108" r="11" fill="#f1d891"/></g></svg></div>
     <h3 data-k="venueName"></h3>
     <p data-k="venueAddress"></p>
-    <div class="acts"><a class="btn solid" id="vDir" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Get directions</a><a class="btn line" id="vMap" href="#" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    <div class="acts"><a class="btn solid" id="vDir" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span data-t="directions">Get directions</span></a><a class="btn line" id="vMap" href="#" target="_blank" rel="noopener" data-t="openMaps">Open in Google Maps</a></div>
   </div>
 </section>
 
@@ -402,7 +410,7 @@ footer .fe svg:last-child{transform:scaleX(-1)}
 <footer><div class="paper rv">
   <div class="fport"><img src="couple_final.jpg" alt="Mahendra and Usha" loading="lazy" decoding="async"></div>
   <h2 data-k="couple"></h2>
-  <p>With love and blessings</p>
+  <p data-t="loveBless">With love and blessings</p>
   <p style="margin-top:2px;font-style:normal" data-k="footerLine"></p>
   <small data-k="blessing"></small>
   <div class="fe" aria-hidden="true"><svg viewBox="0 0 150 110"><use href="#eleph"/></svg><svg viewBox="0 0 150 110"><use href="#eleph"/></svg></div>
@@ -434,7 +442,7 @@ const WEDDING = {
   },
   // Add, remove or reorder ceremonies freely (Mehendi, Sangeet, Reception…).
   events: [
-    { name: "Ring Ceremony", image: "ring.jpg", date: "2027-01-21", start: "18:00", end: "21:00",
+    { name: "Ring Ceremony", image: "ring.jpg", date: "2027-01-21", start: "10:00", end: null,   // end: null shows "10:00 AM onwards"
       description: "The families come together as Mahendra and Usha exchange rings, a first promise before the wedding." },
     { name: "Haldi Ceremony", image: "haldi.jpg", date: "2027-01-24", start: "10:00", end: "13:00",
       venue: { name: "Village Rohisa", address: "Taluka Jafrabad, District Amreli, Gujarat – 362730, India", mapsQuery: "Rohisa, Jafrabad, Amreli, Gujarat 362730, India" },
@@ -442,6 +450,24 @@ const WEDDING = {
     { name: "Wedding", image: "wedding.jpg", tall: true, date: "2027-01-26", start: "11:00", end: "16:00", main: true,
       description: "The sacred pheras under the mandap, followed by lunch with the families. Your presence is our blessing." }
   ],
+  // Gujarati text. Anything left out here falls back to the English above.
+  gu: {
+    blessing: "॥ ૐ મોમાઈ નમઃ ॥",
+    groom: "મહેન્દ્ર",
+    bride: "ઉષા",
+    hosts: "શ્રીમતી પુંજી અને શ્રી વિજય પરમાર",
+    footerLine: "પરમાર પરિવાર",
+    venue: { name: "શ્રી પ્રેમજીભાઈ પીઠાભાઈ રાઠોડ", address: "‘મધુરસલાવ’, ગાંગડા, તા. ઉના, જિ. ગીર સોમનાથ, ગુજરાત" },
+    events: [
+      { name: "સગાઈ (રિંગ સેરેમની)",
+        description: "બંને પરિવારોની હાજરીમાં મહેન્દ્ર અને ઉષા એકબીજાને વીંટી પહેરાવી લગ્ન પહેલાંનું પહેલું વચન આપશે." },
+      { name: "હલ્દી (પીઠી) વિધિ",
+        venue: { name: "ગામ રોહીસા", address: "તા. જાફરાબાદ, જિ. અમરેલી, ગુજરાત – 362730, ભારત" },
+        description: "હળદર, હાસ્ય અને આશીર્વાદથી ભરેલી સવાર. પીળા વસ્ત્રો પહેરીને આવજો અને રંગાઈ જવા તૈયાર રહેજો." },
+      { name: "લગ્ન",
+        description: "મંડપ નીચે પવિત્ર ફેરા, ત્યારબાદ પરિવાર સાથે ભોજન. આપની હાજરી એ જ અમારા માટે આશીર્વાદ છે." }
+    ]
+  },
   // Gallery: add photos as { cat, label, src } — src is an image file shipped with the page.
   gallery: [
     { cat: "Couple", label: "Together" }, { cat: "Bride", label: "Usha" }, { cat: "Groom", label: "Mahendra" },
@@ -457,10 +483,49 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const TZ = "Asia/Kolkata", NS = "http://www.w3.org/2000/svg";
 const at = (d, t) => new Date(`${d}T${t}:00${W.timezone}`);
 const noon = d => new Date(d + "T12:00:00" + W.timezone);
-const fmtDate = d => noon(d).toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:TZ});
-const fmtTime = (d, t) => at(d, t).toLocaleTimeString("en-IN", {hour:"numeric", minute:"2-digit", hour12:true, timeZone:TZ}).toUpperCase();
+/* ---- language: English / Gujarati ---- */
+const T = {
+  en: { awaits: "A royal invitation awaits you", tapDoors: "Tap to open the doors", divine: "With the divine blessings",
+        parentsCap: "With the love and blessings of our parents", familyCap: "With love from our family", skip: "Skip",
+        invited: "You are invited", scratchSub: "Scratch the heart to see whose wedding it is", rub: "Rub the gold with your finger",
+        tapReveal: "Tap here to reveal instead", withJoy: "With joy", gettingMarried: "are getting married", openInv: "Open invitation",
+        saveDate: "Save the date", countdown: "Counting down", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds",
+        celebrations: "The celebrations", celebSub: "Every ceremony, its time and where to find it", venue: "The venue",
+        directions: "Get directions", openMaps: "Open in Google Maps", addCal: "Add to calendar", tbc: "Timings to be confirmed",
+        onwards: "onwards", loveBless: "With love and blessings", weds: "weds", today: "The celebrations are happening today!",
+        married: "are now married. Thank you for your blessings.", wk: ["Su","Mo","Tu","We","Th","Fr","Sa"],
+        msgs: [["Two hearts, one soul", "A love blessed by both families"], ["A lifetime of togetherness begins", "With every promise, with every step"], ["Forever starts today", "Seven vows, one beautiful journey"]] },
+  gu: { awaits: "આપના માટે એક શાહી આમંત્રણ", tapDoors: "દરવાજા ખોલવા ટેપ કરો", divine: "દૈવી આશીર્વાદ સાથે",
+        parentsCap: "અમારા માતા-પિતાના પ્રેમ અને આશીર્વાદ સાથે", familyCap: "અમારા પરિવાર તરફથી પ્રેમ સાથે", skip: "આગળ",
+        invited: "આપને આમંત્રણ છે", scratchSub: "કોના લગ્ન છે તે જોવા હૃદય ઘસો", rub: "આંગળીથી સોનેરી ભાગ ઘસો",
+        tapReveal: "અથવા અહીં ટેપ કરો", withJoy: "આનંદ સાથે", gettingMarried: "લગ્નગ્રંથિથી જોડાઈ રહ્યાં છે", openInv: "આમંત્રણ ખોલો",
+        saveDate: "તારીખ યાદ રાખજો", countdown: "શુભ ઘડીની રાહ", days: "દિવસ", hours: "કલાક", minutes: "મિનિટ", seconds: "સેકન્ડ",
+        celebrations: "શુભ પ્રસંગો", celebSub: "દરેક પ્રસંગ, તેનો સમય અને સ્થળ", venue: "સ્થળ",
+        directions: "રસ્તો જુઓ", openMaps: "Google Maps માં ખોલો", addCal: "કેલેન્ડરમાં ઉમેરો", tbc: "સમય હજી નક્કી થવાનો બાકી",
+        onwards: "થી", loveBless: "પ્રેમ અને આશીર્વાદ સહ", weds: "સંગ", today: "આજે શુભ પ્રસંગ છે!",
+        married: "હવે લગ્નબંધનમાં બંધાઈ ગયાં છે. આપના આશીર્વાદ બદલ આભાર.", wk: ["રવિ","સોમ","મંગળ","બુધ","ગુરુ","શુક્ર","શનિ"],
+        msgs: [["બે હૃદય, એક આત્મા", "બંને પરિવારોના આશીર્વાદથી ભરેલો પ્રેમ"], ["જીવનભરના સાથની શરૂઆત", "દરેક વચન સાથે, દરેક પગલે"], ["આજથી સદાનો સાથ", "સાત વચન, એક સુંદર સફર"]] }
+};
+let LANG = "en";
+try { const saved = localStorage.getItem("invite-lang"); if (saved === "gu" || saved === "en") LANG = saved; } catch (e) {}
+const tr = k => (T[LANG] && T[LANG][k] != null) ? T[LANG][k] : T.en[k];
+const G = () => (LANG === "gu" && W.gu) || {};
+const wv = k => G()[k] ?? W[k];                                   // localized top-level field
+const loc = () => LANG === "gu" ? "gu-IN" : "en-GB";
+const evL = (e, i) => { const g = (G().events || [])[i] || {}; return {...e, name: g.name || e.name, description: g.description || e.description, venue: e.venue ? {...e.venue, ...(g.venue || {})} : null}; };
+const venueL = (e, i) => { const v = evL(e, i).venue; return v || {...W.venue, ...(G().venue || {})}; };
+const fmtDate = d => noon(d).toLocaleDateString(loc(), {weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:TZ});
+const fmtTime = (d, t) => {
+  if (LANG !== "gu") return at(d, t).toLocaleTimeString("en-IN", {hour:"numeric", minute:"2-digit", hour12:true, timeZone:TZ}).toUpperCase();
+  const [h, m] = t.split(":").map(Number), h12 = ((h + 11) % 12) + 1;
+  const part = h < 12 ? "સવારે" : h < 16 ? "બપોરે" : h < 19 ? "સાંજે" : "રાત્રે";
+  return `${part} ${h12}:${String(m).padStart(2, "0")}`;
+};
+const timeRange = e => !e.end ? (LANG === "gu" ? `${fmtTime(e.date, e.start)} વાગ્યા${tr("onwards")}` : `${fmtTime(e.date, e.start)} ${tr("onwards")}`)
+                             : `${fmtTime(e.date, e.start)} – ${fmtTime(e.date, e.end)}`;
 const main = W.events.find(e => e.main) || W.events[W.events.length - 1];
-const opt = o => noon(main.date).toLocaleDateString("en-GB", {...o, timeZone:TZ});
+const mainIdx = W.events.indexOf(main);
+const opt = o => noon(main.date).toLocaleDateString(loc(), {...o, timeZone:TZ});
 const mapsUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 const dirUrl = q => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -512,16 +577,23 @@ root.setProperty("--corner", svgUrl(`<svg xmlns="${NS}" viewBox="0 0 30 30"><g f
 })();
 
 /* ---- text ---- */
-const K = {
-  blessing: W.blessing, groom: W.groom, bride: W.bride, quote: W.quote, hosts: W.hosts, request: W.request,
-  couple: `${W.groom} & ${W.bride}`,
-  shortDate: opt({day:"2-digit"}) + " · " + opt({month:"2-digit"}) + " · " + opt({year:"numeric"}),
-  longDate: fmtDate(main.date), dowShort: opt({weekday:"long"}), dayNum: opt({day:"numeric"}), monYear: opt({month:"long"}) + " " + opt({year:"numeric"}),
-  venueName: W.venue.name, venueAddress: W.venue.address, rsvpBy: W.rsvpBy, footerLine: W.footerLine
-};
-document.querySelectorAll("[data-k]").forEach(el => el.textContent = K[el.dataset.k] ?? "");
+let K = {};
+function fillText() {
+  const vm = venueL(main, mainIdx), V0 = {...W.venue, ...(G().venue || {})};
+  K = {
+    blessing: wv("blessing"), groom: wv("groom"), bride: wv("bride"), quote: W.quote, hosts: wv("hosts"), request: W.request,
+    couple: `${wv("groom")} & ${wv("bride")}`,
+    shortDate: "26 · 01 · 2027".replace("26", opt({day:"2-digit"})).replace("01", opt({month:"2-digit"})).replace("2027", opt({year:"numeric"})),
+    longDate: fmtDate(main.date), venueName: V0.name, venueAddress: V0.address, rsvpBy: W.rsvpBy, footerLine: wv("footerLine")
+  };
+  document.querySelectorAll("[data-k]").forEach(el => el.textContent = K[el.dataset.k] ?? "");
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = tr(el.dataset.t));
+  $("youare").textContent = revealed ? tr("withJoy") : tr("invited");
+  $("introSub").textContent = revealed ? tr("gettingMarried") : tr("scratchSub");
+  $("heartUnder").setAttribute("aria-label", `${K.groom} ${tr("weds")} ${K.bride}, ${K.shortDate}`);
+  document.documentElement.lang = LANG === "gu" ? "gu" : "en";
+}
 $("mono").textContent = $("mono2").textContent = W.groom[0] + "&" + W.bride[0];
-$("heartUnder").setAttribute("aria-label", `${W.groom} weds ${W.bride}, ${K.shortDate}`);
 (function flames() {
   const st = document.querySelector(".stage");
   [[288,1108],[347,1106],[412,1096],[475,1108],[536,1108],[350,1157],[410,1150],[470,1157]].forEach(([x, y], i) => {
@@ -587,7 +659,7 @@ function endBless() {
   B.classList.add("out"); $("intro").classList.add("go"); setTimeout(paintFoil, 60);
   setTimeout(() => B.remove(), 1700);
 }
-const bcap = B.querySelector(".bcap"), capDefault = bcap.textContent;
+const bcap = B.querySelector(".bcap");
 (function floralBackdrop() {
   const pa = B.querySelector(".parch"); if (!pa) return;
   const r = (a, b) => a + Math.random() * (b - a);
@@ -607,7 +679,7 @@ const bcap = B.querySelector(".bcap"), capDefault = bcap.textContent;
 function showBless(i) {
   bimgs.forEach((im, k) => { im.classList.toggle("on", k === i); im.classList.toggle("gone", k < i); });
   bdots.forEach((d, k) => d.classList.toggle("on", k === i));
-  const want = bimgs[i].dataset.cap || capDefault;
+  const want = tr(bimgs[i].dataset.cap || "divine");
   if (bcap.textContent !== want) { bcap.style.opacity = 0; setTimeout(() => { bcap.textContent = want; bcap.style.opacity = ""; }, 600); }
   B.classList.toggle("dark", bimgs[i].classList.contains("royal"));
   const nm = bimgs[i].dataset.name; $("bname").textContent = nm ? (K[nm] || "") : ""; $("bname").classList.toggle("on", !!nm);
@@ -699,24 +771,20 @@ function burst() {
 function reveal() {
   if (revealed) return; revealed = true;
   cv.classList.add("done"); $("hint").style.display = "none"; $("skip").style.display = "none";
-  $("youare").textContent = "With joy"; $("introSub").textContent = "are getting married";
+  $("youare").textContent = tr("withJoy"); $("introSub").textContent = tr("gettingMarried");
   if (!reduce) burst();
   if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) {}
   setTimeout(playVarmala, 1600);
 }
 
 /* ---- couple moment: static portrait, flowers showering from above, sweet messages ---- */
-const MSGS = [
-  ["Two hearts, one soul", "A love blessed by both families"],
-  ["A lifetime of togetherness begins", "With every promise, with every step"],
-  ["Forever starts today", "Seven vows, one beautiful journey"]
-];
+const MSGS = () => tr("msgs");
 let vTimers = [], vDone = false, vPlayed = false, showerTimer;
 function playVarmala() {
   if (vPlayed) return; vPlayed = true;
   $("heartWrap").classList.add("blurred");
   const V = $("varmala"); V.setAttribute("aria-hidden", "false"); V.classList.add("on");
-  const box = $("vmsgs"); box.innerHTML = MSGS.map(([a, b]) => `<p class="vmsg">${esc(a)}<small>${esc(b)}</small></p>`).join("");
+  const box = $("vmsgs"); box.innerHTML = MSGS().map(([a, b]) => `<p class="vmsg">${esc(a)}<small>${esc(b)}</small></p>`).join("");
   const ms = [...box.children], STEP = 1600, START = 600;
   ms.forEach((m, i) => {
     vTimers.push(setTimeout(() => m.classList.add("on"), START + i * STEP));
@@ -755,23 +823,25 @@ new ResizeObserver(paintFoil).observe($("heartWrap"));
 $("heartWrap").addEventListener("animationend", () => { if (!revealed && !down) paintFoil(); });
 
 /* ---- save the date calendar ---- */
-const y = +opt({year:"numeric"}), mo = +opt({month:"numeric"}) - 1;
-$("calTitle").innerHTML = esc(opt({month:"long"})) + "<small>" + y + "</small>";
-const first = new Date(Date.UTC(y, mo, 1)).getUTCDay(), days = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
-const evDays = {};
-W.events.forEach(e => { const [ey, em, ed] = e.date.split("-").map(Number); if (ey === y && em - 1 === mo) evDays[ed] = e; });
 const hp = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36C8 27 3 21 3 13 3 7 8 3 13 3c3 0 5.5 1.7 7 4.5C21.5 4.7 24 3 27 3c5 0 10 4 10 10 0 8-5 14-17 23Z" pathLength="120"/></svg>`;
-let cells = ["Su","Mo","Tu","We","Th","Fr","Sa"].map(d => `<span class="dh">${d}</span>`).join("") + "<span></span>".repeat(first);
-for (let d = 1; d <= days; d++) { const e = evDays[d]; cells += `<span class="${e ? "ev" + (e === main ? " main" : "") : ""}" ${e ? `title="${esc(e.name)}"` : ""}>${d}${e ? hp : ""}</span>`; }
-$("grid7").innerHTML = cells;
-$("legend").innerHTML = Object.entries(evDays).map(([d, e]) => `<span><b>${d}</b> ${esc(e.name)}</span>`).join("");
+function renderCal() {
+  const y = +noon(main.date).toLocaleDateString("en-GB", {year:"numeric", timeZone:TZ}), mo = +noon(main.date).toLocaleDateString("en-GB", {month:"numeric", timeZone:TZ}) - 1;
+  $("calTitle").innerHTML = esc(opt({month:"long"})) + "<small>" + esc(opt({year:"numeric"})) + "</small>";
+  const first = new Date(Date.UTC(y, mo, 1)).getUTCDay(), days = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+  const evDays = {};
+  W.events.forEach((e, i) => { const [ey, em, ed] = e.date.split("-").map(Number); if (ey === y && em - 1 === mo) evDays[ed] = {e, n: evL(e, i).name}; });
+  let cells = tr("wk").map(d => `<span class="dh">${esc(d)}</span>`).join("") + "<span></span>".repeat(first);
+  for (let d = 1; d <= days; d++) { const x = evDays[d]; cells += `<span class="${x ? "ev" + (x.e === main ? " main" : "") : ""}" ${x ? `title="${esc(x.n)}"` : ""}>${d}${x ? hp : ""}</span>`; }
+  $("grid7").innerHTML = cells;
+  $("legend").innerHTML = Object.entries(evDays).map(([d, x]) => `<span><b>${d}</b> ${esc(x.n)}</span>`).join("");
+}
 
 /* ---- countdown ---- */
 const target = at(main.date, main.start);
 const cdEls = ["cdD", "cdH", "cdM", "cdS"].map($);
 function tick() {
   const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
-  if (s === 0) { $("cd").hidden = true; $("cdDone").hidden = false; $("cdDone").textContent = Date.now() - target < 864e5 ? "The celebrations are happening today!" : `${W.groom} & ${W.bride} are now married. Thank you for your blessings.`; return; }
+  if (s === 0) { $("cd").hidden = true; $("cdDone").hidden = false; $("cdDone").textContent = Date.now() - target < 864e5 ? tr("today") : `${K.couple} ${tr("married")}`; return; }
   [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60].forEach((x, i) => {
     const t = i ? String(x).padStart(2, "0") : String(x);
     if (cdEls[i].textContent !== t) { cdEls[i].textContent = t; cdEls[i].classList.remove("tick"); void cdEls[i].offsetWidth; cdEls[i].classList.add("tick"); }
@@ -781,27 +851,43 @@ tick(); setInterval(tick, 1000);
 
 /* ---- events ---- */
 const MANDAP = `<path d="M18 46 60 18l42 28Z" fill="#7d1427"/><path d="M24 46h72" stroke="#d4a850" stroke-width="4"/><g fill="#d4a850"><rect x="26" y="48" width="6" height="50"/><rect x="88" y="48" width="6" height="50"/></g><path d="M32 52c10 10 46 10 56 0" fill="none" stroke="#f07a10" stroke-width="3"/><path d="M52 98c0-10 4-16 8-20 4 4 8 10 8 20Z" fill="#ffb74d"/><rect x="18" y="98" width="84" height="6" rx="2" fill="#a86a12"/>`;
-const calUrl = e => {
+const calUrl = (e, i) => {
   const f = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
-  const v = e.venue || W.venue;
-  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(`${e.name} · ${W.groom} & ${W.bride}`) +
-    "&dates=" + f(at(e.date, e.start)) + "/" + f(at(e.date, e.end)) + "&details=" + encodeURIComponent(e.description) + "&location=" + encodeURIComponent(v.name + ", " + v.address);
+  const L = evL(e, i), v = venueL(e, i), end = e.end ? at(e.date, e.end) : new Date(at(e.date, e.start).getTime() + 4 * 3600e3);
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(`${L.name} · ${K.couple}`) +
+    "&dates=" + f(at(e.date, e.start)) + "/" + f(end) + "&details=" + encodeURIComponent(L.description) + "&location=" + encodeURIComponent(v.name + ", " + v.address);
 };
 const pinI = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
 const clockI = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
-$("tl").innerHTML = W.events.map(e => {
-  const v = e.venue || W.venue;
-  const pic = e.image ? `<img src="${esc(e.image)}" alt="${esc(e.name)}" loading="lazy" decoding="async">` : `<svg viewBox="0 0 120 120" aria-hidden="true">${MANDAP}</svg>`;
-  return `<article class="evc paper rv"><div class="evimg${e.tall ? " tall" : ""}" style="${e.image ? "" : "background:radial-gradient(circle at 50% 60%,#fffbf2,#f1dfb6)"}">${pic}<span class="tag">${esc(e.name)}</span></div>
-    <div class="evb"><p class="when">${esc(fmtDate(e.date))}</p>
-      <div class="meta"><div>${clockI}<span>${esc(fmtTime(e.date, e.start))} – ${esc(fmtTime(e.date, e.end))}${W.timingsAreDraft ? `<br><span class="draft">Timings to be confirmed</span>` : ""}</span></div>
-      <div>${pinI}<span>${esc(v.name)}, ${esc(v.address)}</span></div></div>
-      <p class="desc">${esc(e.description)}</p>
-      <div class="acts"><a class="btn solid" href="${esc(dirUrl(v.mapsQuery || v.address))}" target="_blank" rel="noopener">Get directions</a><a class="btn line" href="${esc(calUrl(e))}" target="_blank" rel="noopener">Add to calendar</a></div>
-    </div></article>`;
-}).join("");
+function renderEvents() {
+  const shown = !$("main").hidden;
+  $("tl").innerHTML = W.events.map((e, i) => {
+    const L = evL(e, i), v = venueL(e, i), mq = (e.venue && e.venue.mapsQuery) || W.venue.mapsQuery || v.address;
+    const pic = e.image ? `<img src="${esc(e.image)}" alt="${esc(L.name)}" loading="lazy" decoding="async">` : `<svg viewBox="0 0 120 120" aria-hidden="true">${MANDAP}</svg>`;
+    return `<article class="evc paper rv${shown ? " in" : ""}"><div class="evimg${e.tall ? " tall" : ""}" style="${e.image ? "" : "background:radial-gradient(circle at 50% 60%,#fffbf2,#f1dfb6)"}">${pic}<span class="tag">${esc(L.name)}</span></div>
+      <div class="evb"><p class="when">${esc(fmtDate(e.date))}</p>
+        <div class="meta"><div>${clockI}<span>${esc(timeRange(e))}${W.timingsAreDraft ? `<br><span class="draft">${esc(tr("tbc"))}</span>` : ""}</span></div>
+        <div>${pinI}<span>${esc(v.name)}, ${esc(v.address)}</span></div></div>
+        <p class="desc">${esc(L.description)}</p>
+        <div class="acts"><a class="btn solid" href="${esc(dirUrl(mq))}" target="_blank" rel="noopener">${esc(tr("directions"))}</a><a class="btn line" href="${esc(calUrl(e, i))}" target="_blank" rel="noopener">${esc(tr("addCal"))}</a></div>
+      </div></article>`;
+  }).join("");
+  if (!shown && typeof io !== "undefined") document.querySelectorAll("#tl .rv").forEach(el => io.observe(el));
+}
 $("vDir").href = dirUrl(W.venue.mapsQuery || W.venue.address);
 $("vMap").href = mapsUrl(W.venue.mapsQuery || W.venue.address);
+
+/* ---- apply language ---- */
+function applyLang(l) {
+  LANG = l === "gu" ? "gu" : "en";
+  try { localStorage.setItem("invite-lang", LANG); } catch (e) {}
+  document.querySelectorAll("#langsw button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+  fillText(); renderCal(); renderEvents(); tick();
+  const on = bimgs.findIndex(im => im.classList.contains("on")); if (on >= 0 && !bDone) showBless(on);
+  const box = $("vmsgs"); if (box && box.children.length) [...box.children].forEach((p, i) => { const m = MSGS()[i]; if (m) p.innerHTML = `${esc(m[0])}<small>${esc(m[1])}</small>`; });
+}
+$("langsw").addEventListener("click", e => { const b = e.target.closest("button[data-lang]"); if (b) applyLang(b.dataset.lang); });
+applyLang(LANG);
 
 /* ---- scroll reveals ---- */
 var io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold: .15, rootMargin: "0px 0px -40px 0px"});
