@@ -110,7 +110,7 @@ html[lang="gu"] .om{font-size:3cqw}
 .bdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .4s,width .4s}
 .bdots i.on{background:#fff;width:22px;border-radius:99px}
 #bless .royal{background:radial-gradient(120% 70% at 50% 40%,transparent 40%,rgba(20,2,6,.55)),var(--jaali),linear-gradient(180deg,#6d1222,#55101c 50%,#470b16);display:grid;place-items:center}
-.parch{position:relative;width:86%;height:60%;margin-top:10%;border-radius:999px 999px 14px 14px/300px 300px 14px 14px;background:#f3dfbe;box-shadow:0 0 0 3px #d4a850,0 0 0 9px #7d1427,0 0 0 10px #d4a850,0 30px 60px rgba(0,0,0,.55);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.parch{position:relative;width:86%;height:58%;margin-top:6%;border-radius:999px 999px 14px 14px/300px 300px 14px 14px;background:#f3dfbe;box-shadow:0 0 0 3px #d4a850,0 0 0 9px #7d1427,0 0 0 10px #d4a850,0 30px 60px rgba(0,0,0,.55);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
 .parch svg.fl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .parch .lights{position:absolute;inset:0;pointer-events:none}
 .parch .lights i{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff6cf;box-shadow:0 0 12px 5px rgba(255,214,120,.75);animation:spk 2.6s ease-in-out infinite}
@@ -122,7 +122,7 @@ html[lang="gu"] .om{font-size:3cqw}
 #bless.dark .bname{color:#f1d891;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 #bless.dark .bdots i{background:rgba(241,216,145,.35)}#bless.dark .bdots i.on{background:#f1d891}
 #bless.dark #bskip{background:rgba(58,7,17,.6);color:#f1d891;border-color:#d4a850}
-.bname{position:absolute;left:0;right:0;bottom:max(76px,calc(env(safe-area-inset-bottom) + 66px));text-align:center;font:400 22px/1.2 var(--disp);color:#5a0e1c;text-shadow:0 1px 10px rgba(255,255,255,.95);opacity:0;transition:opacity 1s .6s}
+.bname{position:absolute;left:0;right:0;padding:0 18px;line-height:1.25;bottom:max(70px,calc(env(safe-area-inset-bottom) + 60px));text-align:center;font:400 19px/1.25 var(--disp);color:#5a0e1c;text-shadow:0 1px 10px rgba(255,255,255,.95);opacity:0;transition:opacity 1s .6s}
 .bname.on{opacity:1}
 .bcap{transition:opacity .6s}
 #bskip{position:absolute;right:16px;bottom:max(24px,calc(env(safe-area-inset-bottom) + 14px));min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.6);background:rgba(30,50,90,.3);color:#fff;font:600 15px/1 var(--serif)}
@@ -132,9 +132,9 @@ html[lang="gu"] .om{font-size:3cqw}
   <img class="bl" src="bless2.jpg" alt="Mataji seated on a black goat among the clouds" decoding="async">
   <img class="bl" src="bless3.jpg" alt="Revered elder seated in the clouds, raising his hand in blessing" decoding="async">
   <div class="bl royal" data-cap="parentsCap" data-name="hosts"><div class="parch"><img src="parents.jpg" alt="The groom's parents, Mrs. Punji and Mr. Vijay Parmar" decoding="async"></div></div>
-  <div class="bl royal" data-cap="familyCap"><div class="parch"><img src="family.jpg" alt="Family couple in green festive attire on the wedding stage" decoding="async"></div></div>
-  <div class="bl royal" data-cap="familyCap"><div class="parch"><img src="family2.jpg" alt="Family elders in festive attire on the wedding stage" decoding="async"></div></div>
-  <div class="bl royal" data-cap="familyCap"><div class="parch wide sq"><img src="family3.jpg" alt="Family couple in festive attire on the wedding stage" decoding="async"></div></div>
+  <div class="bl royal" data-cap="familyCap" data-name-en="Kanti Bhai Parmar &amp; Laxmi Ben Parmar" data-name-gu="કાંતિભાઈ પરમાર અને લક્ષ્મીબેન પરમાર"><div class="parch"><img src="family.jpg" alt="Family couple in green festive attire on the wedding stage" decoding="async"></div></div>
+  <div class="bl royal" data-cap="familyCap" data-name-en="Dinesh Bhai Rathod &amp; Gauri Ben Rathod" data-name-gu="દિનેશભાઈ રાઠોડ અને ગૌરીબેન રાઠોડ"><div class="parch"><img src="family2.jpg" alt="Family elders in festive attire on the wedding stage" decoding="async"></div></div>
+  <div class="bl royal" data-cap="familyCap" data-name-en="Amarsingh Bhai Babariya &amp; Hiral Ben Babariya" data-name-gu="અમરસિંહભાઈ બાબરીયા અને હિરલબેન બાબરીયા"><div class="parch wide sq"><img src="family3.jpg" alt="Family couple in festive attire on the wedding stage" decoding="async"></div></div>
   <div class="mist"></div><div class="mist m2"></div>
   <p class="bcap" data-t="divine">With the divine blessings</p>
   <p class="bname" id="bname"></p>
@@ -727,7 +727,9 @@ function showBless(i) {
   const want = tr(bimgs[i].dataset.cap || "divine");
   if (bcap.textContent !== want) { bcap.style.opacity = 0; setTimeout(() => { bcap.textContent = want; bcap.style.opacity = ""; }, 600); }
   B.classList.toggle("dark", bimgs[i].classList.contains("royal"));
-  const nm = bimgs[i].dataset.name; $("bname").textContent = nm ? (K[nm] || "") : ""; $("bname").classList.toggle("on", !!nm);
+  const d = bimgs[i].dataset, lit = LANG === "gu" ? (d.nameGu || d.nameEn) : d.nameEn;
+  const nm = lit || (d.name ? (K[d.name] || "") : "");
+  $("bname").textContent = nm; $("bname").classList.toggle("on", !!nm);
 }
 function runBless() {
   B.hidden = false; bimgs.slice(1).forEach(im => { im.loading = "eager"; });
